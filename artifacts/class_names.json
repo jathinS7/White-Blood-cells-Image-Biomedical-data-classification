@@ -1,0 +1,14 @@
+{
+  "class_names": [
+    "basophil",
+    "eosinophil",
+    "erythroblast",
+    "ig",
+    "lymphocyte",
+    "monocyte",
+    "neutrophil",
+    "platelet"
+  ],
+  "img_size": 224,
+  "backbone": "mobilenet_v3_large"
+}
