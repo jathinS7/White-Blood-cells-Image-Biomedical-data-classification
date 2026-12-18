@@ -1,0 +1,21 @@
+# Python & environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.cache/
+.vscode/
+.env
+
+# Raw dataset image directories (large; keep out of git)
+basophil/
+eosinophil/
+erythroblast/
+ig/
+lymphocyte/
+monocyte/
+neutrophil/
+platelet/
+data/

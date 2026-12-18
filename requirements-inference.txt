@@ -1,0 +1,14 @@
+# Lightweight Linux CPU dependencies for deployed API and UI containers
+tensorflow-cpu>=2.16,<2.21
+fastapi>=0.115,<1.0
+uvicorn[standard]>=0.30,<1.0
+python-multipart>=0.0.9
+pydantic>=2.7,<3.0
+pydantic-settings>=2.2,<3.0
+streamlit>=1.55,<2.0
+altair>=5.0,<7.0
+pillow>=10.0
+numpy>=1.26,<3.0
+pandas>=2.1
+scikit-learn>=1.4
+httpx>=0.27
