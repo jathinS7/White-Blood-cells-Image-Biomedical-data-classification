@@ -1,0 +1,27 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    container_name: bloodcell-api
+    ports:
+      - "8000:8000"
+    environment:
+      BLOODCELL_PREFER_TFLITE: "true"
+      BLOODCELL_API_HOST: "0.0.0.0"
+      BLOODCELL_API_PORT: "8000"
+    restart: unless-stopped
+
+  ui:
+    build:
+      context: .
+      dockerfile: Dockerfile.ui
+    container_name: bloodcell-ui
+    ports:
+      - "8501:8501"
+    environment:
+      BLOODCELL_API_URL: "http://api:8000"
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped

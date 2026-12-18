@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: bloodcell-api
+    runtime: docker
+    dockerfilePath: ./Dockerfile.api
+    healthCheckPath: /health
+    envVars:
+      - key: BLOODCELL_PREFER_TFLITE
+        value: "true"
+
+  - type: web
+    name: bloodcell-ui
+    runtime: docker
+    dockerfilePath: ./Dockerfile.ui
+    healthCheckPath: /_stcore/health
+    envVars:
+      - key: BLOODCELL_API_URL
+        fromService:
+          type: web
+          name: bloodcell-api
+          envVarKey: RENDER_EXTERNAL_URL

@@ -1,0 +1,19 @@
+# Keep Docker build context lean by excluding raw dataset and local caches
+.venv/
+venv/
+.git/
+.vscode/
+.cache/
+.pytest_cache/
+__pycache__/
+*.pyc
+tests/
+basophil/
+eosinophil/
+erythroblast/
+ig/
+lymphocyte/
+monocyte/
+neutrophil/
+platelet/
+data/
