@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bloodcell-clf"
+version = "1.0.0"
+description = "Portable TensorFlow/Keras peripheral blood cell classifier with FastAPI, Streamlit UI, and Docker deployment"
+readme = "README.md"
+requires-python = ">=3.10,<3.13"
+dependencies = [
+    "tensorflow>=2.16,<2.21",
+    "fastapi>=0.115,<1.0",
+    "uvicorn[standard]>=0.30,<1.0",
+    "python-multipart>=0.0.9",
+    "pydantic>=2.7,<3.0",
+    "pydantic-settings>=2.2,<3.0",
+    "pillow>=10.0",
+    "numpy>=1.26,<3.0",
+    "scikit-learn>=1.4",
+    "httpx>=0.27",
+]
+
+[project.optional-dependencies]
+ui = [
+    "streamlit>=1.55,<2.0",
+    "altair>=5.0,<7.0",
+    "pandas>=2.1",
+]
+dev = [
+    "pytest>=8.0",
+]
+
+[project.scripts]
+bloodcell-train = "bloodcell_clf.train:main"
+bloodcell-api = "bloodcell_clf.api:run_server"
+bloodcell-predict = "bloodcell_clf.inference:main_cli"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
